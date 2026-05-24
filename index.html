@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ちょいズレ探すマン v0.1.0｜インストールガイド</title>
+  <style>
+    :root {
+      --bg: #181818;
+      --panel: #242424;
+      --panel-2: #2d2d2d;
+      --text: #f5f5f5;
+      --muted: #b9b9b9;
+      --line: #444;
+      --accent: #6ec6ff;
+      --apply: #66a36e;
+      --warn: #ffbd6b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.8;
+    }
+
+    header {
+      padding: 48px 24px 40px;
+      background: #101010;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 4px 10px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 7vw, 54px);
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    header p {
+      margin: 12px auto 0;
+      max-width: 680px;
+      color: var(--muted);
+    }
+
+    main {
+      width: min(920px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 72px;
+    }
+
+    section {
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 24px;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .download {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      flex-wrap: wrap;
+    }
+
+    .download strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 8px 18px;
+      background: var(--accent);
+      color: #111;
+      border-radius: 6px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .sub-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      padding: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .num {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      background: var(--accent);
+      color: #111;
+      border-radius: 50%;
+      font-weight: 900;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      padding: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .card p,
+    .step p,
+    li {
+      color: var(--muted);
+    }
+
+    .note {
+      padding: 16px 18px;
+      background: #2b241b;
+      border-left: 4px solid var(--warn);
+      border-radius: 0 8px 8px 0;
+      color: #f4d8b8;
+    }
+
+    code {
+      padding: 2px 6px;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 4px;
+      color: #d7ecff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .mini-table th,
+    .mini-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .mini-table th {
+      width: 180px;
+      color: var(--accent);
+    }
+
+    .mini-table tr:last-child th,
+    .mini-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="badge">Adobe Premiere Pro UXP Plugin</span>
+    <h1>ちょいズレ探すマン</h1>
+    <p>Premiere Pro のタイムライン上で、数フレームだけズレた編集点や小さな空きを探して、必要に応じてまとめて修正するためのパネルです。</p>
+  </header>
+
+  <main>
+    <section class="download">
+      <div>
+        <strong>配布フォルダ</strong>
+        <p>Google Drive の配布フォルダから、<code>ちょいズレ探すマン-v0.1.0.ccx</code> をダウンロードしてください。</p>
+        <a class="sub-link" href="https://drive.google.com/drive/folders/1j9p9ujkNY4aXfRdHZIFpY1p1ELeSKipk?usp=drive_link">配布フォルダのURLを開く</a>
+      </div>
+      <a class="button" href="https://drive.google.com/drive/folders/1j9p9ujkNY4aXfRdHZIFpY1p1ELeSKipk?usp=drive_link">ダウンロード</a>
+    </section>
+
+    <section>
+      <h2>インストール方法</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h3>Creative Cloud Desktop と Premiere Pro を用意</h3>
+            <p>Creative Cloud Desktop がインストールされ、Premiere Pro が利用できる状態にしてください。Premiere Pro は 25.6 以降を想定しています。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h3>配布フォルダから CCX をダウンロード</h3>
+            <p>Google Drive の配布フォルダを開き、<code>ちょいズレ探すマン-v0.1.0.ccx</code> をダウンロードします。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h3>CCX ファイルをダブルクリック</h3>
+            <p>ダウンロードした <code>ちょいズレ探すマン-v0.1.0.ccx</code> をダブルクリックします。Creative Cloud Desktop が起動し、外部配布プラグインとしてインストール確認が出ます。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <h3>警告画面でインストールを許可</h3>
+            <p>Creative Cloud Marketplace 以外から入手したプラグインとして警告が出る場合があります。内容を確認し、問題なければ <code>Install</code> を選びます。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">5</div>
+          <div>
+            <h3>Premiere Pro で開く</h3>
+            <p>Premiere Pro を起動または再起動し、メニューから <code>Window &gt; UXP Plugins &gt; ちょいズレ探すマン</code> を開きます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>基本の使い方</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>1. 最大ズレを指定</h3>
+          <p>検出する最大フレーム数を指定します。たとえば 3 にすると、1〜3 フレームのズレを探します。</p>
+        </div>
+        <div class="card">
+          <h3>2. スキャン</h3>
+          <p>アクティブなシーケンスを対象に、クリップの始点・終点・小さな空きを確認します。</p>
+        </div>
+        <div class="card">
+          <h3>3. 検出結果を確認</h3>
+          <p>タイムコードを押すと、その近辺へ移動します。カット点ズレは複数トラックをまとめたグループとして表示されます。</p>
+        </div>
+        <div class="card">
+          <h3>4. 必要なものだけ適用</h3>
+          <p>検出行の <code>選択</code> を押すと修正候補が表示されます。意図に合う候補だけ <code>適用</code> してください。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>検出できるもの</h2>
+      <table class="mini-table">
+        <tr>
+          <th>カット点ズレ</th>
+          <td>複数トラックの編集点が 1〜指定フレームだけズレている状態を検出します。</td>
+        </tr>
+        <tr>
+          <th>始点・終点ズレ</th>
+          <td>別トラックのクリップ端が近い位置にあるのに完全一致していない状態を検出します。</td>
+        </tr>
+        <tr>
+          <th>小さい空き</th>
+          <td>同じトラック上で、前後クリップの間に 1〜指定フレームの空きがある状態を検出します。</td>
+        </tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>修正機能について</h2>
+      <ul>
+        <li>カット点ズレは、表示された候補の編集点側へまとめて整列できます。</li>
+        <li>小さい空きは、前のクリップを後ろに伸ばす、または後ろのクリップを前に伸ばす候補が出ます。</li>
+        <li>修正後に別のクリップへ重なる可能性がある場合は、自動修正を止めます。</li>
+        <li>修正前に、念のためプロジェクトを保存しておくことをおすすめします。</li>
+      </ul>
+    </section>
+
+    <section class="note">
+      <strong>注意:</strong> このプラグインはアクティブシーケンスを対象に動作します。別シーケンスを確認したい場合は、Premiere Pro 上で対象シーケンスをアクティブにしてからスキャンしてください。
+    </section>
+
+    <section>
+      <h2>うまくインストールできない場合</h2>
+      <ul>
+        <li>Google Drive からダウンロードしたファイル名が <code>ちょいズレ探すマン-v0.1.0.ccx</code> になっているか確認してください。</li>
+        <li>Creative Cloud Desktop を起動した状態で、もう一度 <code>.ccx</code> をダブルクリックしてください。</li>
+        <li>Premiere Pro を一度終了してから、再度起動してください。</li>
+        <li>インストール後に表示されない場合は、<code>Window &gt; UXP Plugins</code> の中を確認してください。</li>
+        <li>Creative Cloud Desktop のプラグイン管理画面で、インストール済みか確認してください。</li>
+        <li>インストールに失敗する場合は、Creative Cloud Desktop のエラー詳細やログを確認してください。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>参考情報</h2>
+      <ul>
+        <li><a href="https://developer.adobe.com/premiere-pro/uxp/plugins/distribution/install/">Adobe: Install a UXP plugin</a></li>
+        <li><a href="https://developer.adobe.com/premiere-pro/uxp/plugins/distribution/package/">Adobe: Package a UXP plugin</a></li>
+        <li><a href="https://developer.adobe.com/premiere-pro/uxp/plugins/distribution/overview/">Adobe: Distribution Overview</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>ちょいズレ探すマン v0.1.0 / Premiere Pro UXP Plugin</p>
+    </footer>
+  </main>
+</body>
+</html>
